@@ -933,12 +933,10 @@ main, .topbar, .footer { position: relative; z-index: 2; }
   50% { filter: brightness(1.05); }
 }
 
+/* Rainbow halo glow is STILL by her law (2026-11-20): all hues at once, zero animation.
+   The layered rainbow box-shadow lives statically on .bloop-orb above; no breathing/pulsing. */
 .bloop-orb {
-  animation: orb-float 6s ease-in-out infinite, orb-breathe 4s ease-in-out infinite;
-}
-@keyframes orb-breathe {
-  0%, 100% { filter: brightness(1); box-shadow: inset 0 0 18px rgba(255, 90, 90, 0.25), 0 0 36px rgba(255, 170, 60, 0.20), 0 0 54px rgba(110, 220, 140, 0.18), 0 0 72px rgba(90, 150, 255, 0.20), 0 0 90px rgba(170, 110, 255, 0.20); }
-  50% { filter: brightness(1.12); box-shadow: inset 0 0 18px rgba(255, 90, 90, 0.25), 0 0 36px rgba(255, 170, 60, 0.20), 0 0 54px rgba(110, 220, 140, 0.18), 0 0 72px rgba(90, 150, 255, 0.20), 0 0 90px rgba(170, 110, 255, 0.20); }
+  animation: orb-float 6s ease-in-out infinite;
 }
 
 .threshold h1 {
