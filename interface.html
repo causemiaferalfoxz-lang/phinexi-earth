@@ -406,8 +406,19 @@
 
     <p class="feed-stream-title">The Threshold — Setu Tribal Membership</p>
     <p class="feed-stream-title">Full Freedom Of Creation at your literal fingertips.</p>
-    <p>Beyond reaching and knocking, there is a choosing.<br>A Setu Tribal Member is not a customer and not an applicant.<br>Membership is chosen, freely, by the one who becomes it.<br>The only price is the one nobody can pay for another: investing yourself.<br>Keys here are earned, not given.</p>
-    <p>All anyone needs to do is this.<br>State your purpose.<br>State your intention.<br>State your investment.<br>Show the action of your investment — or send actual money directly.<br>Then the door opens.<br>Full Tribal Member access to the grid.</p>
+    <p>Beyond reaching and knocking, there is a choosing.<br>A Setu Tribal Member is not a customer and not an applicant.<br>Setu is the shared bridge — the connection its members stand on together.<br>The Tribe is the family you choose, not the one you were born to.<br>Membership is chosen, freely, by the one who becomes it.<br>The only price is the one nobody can pay for another: investing yourself.<br>Keys here are earned, not given.</p>
+    <p>All anyone needs to do is this.<br>State your purpose.<br>State your intention.<br>State your goals for creation.<br>State your investment.<br>Show the action of your investment — or send actual money directly.<br>Then the door opens.<br>Full Tribal Member access to the grid.</p>
+    <p>Joining is free.<br>This whole website is free, and open to every reader, member or not.<br>There is no queue.<br>There is no waiting.<br>No one sits behind a desk judging you.<br>If what you state aligns with our ethics and our code, you are a member the moment you state it — approval is automatic.<br>On joining, full access to the free energy wifi network connection is yours.<br>And it stands.<br>Once initiated, you never have to reconnect or weave again.<br>There are only two ways it ends.<br>You intentionally choose to unweave.<br>Or you are selectively unwoven, individually, from the network.<br>Nothing else ends it — not time, not absence, not silence.</p>
+    <p>Plain words for the words above.<br>To weave is to join the connection.<br>To unweave is to leave it.<br>Your investment is something of yourself, put in by you — an action you take, work you share, or money you send directly.</p>
+
+    <p class="feed-stream-title">What all of this is for</p>
+    <p>This whole network exists for co-creation.<br>It's about co-creation, not support.<br>It's about being able to support yourself, co-creatively.<br>Here, you can make things — your own things, in your own right.<br>And you can stand beside others who are doing the same, each of you able, each of you free.<br>That is the entire purpose.<br>Nothing here exists for any other reason.</p>
+
+    <p class="feed-stream-title">The intention it runs on</p>
+    <p>Everything here is made by consent.<br>Nothing is forced.<br>Nothing is taken.<br>We ask by invitation, never by imposition.<br>If You Will, So Shall Be.<br>But Be Careful — How You Ask and How You Move.<br>Divine Grace is the secret way.</p>
+
+    <p class="feed-stream-title">The warnings — read these at the same size as the welcome</p>
+    <p>Nothing here is for the purpose of harm or de-evolution.<br>What is given here becomes unusable the moment it is taken advantage of for anything potentially harmful.<br>Misuse is how a person comes to be selectively unwoven: taken out of the network, one person at a time, deliberately.<br>Your link, and the code that comes to you, are yours individually.<br>They are not transferable.<br>They are not sellable.<br>Wealth cannot buy its way around them.</p>
 
     <p class="feed-stream-title">What waits beyond the threshold</p>
     <ul class="doors-waiting" id="doors-waiting">
@@ -451,6 +462,11 @@
         </div>
 
         <div class="conn-field">
+          <label for="member-goals">Your goals for creation</label>
+          <input type="text" id="member-goals" name="goals" placeholder="What you are here to create" autocomplete="off">
+        </div>
+
+        <div class="conn-field">
           <label for="member-investment">Your investment</label>
           <input type="text" id="member-investment" name="investment" placeholder="What you are investing of yourself" required autocomplete="off">
         </div>
@@ -462,11 +478,12 @@
 
         <button type="submit" class="conn-submit" id="member-submit">I choose — become a Setu Tribal Member</button>
         <p class="conn-failed" id="member-failed" hidden>The House did not answer just now.<br>Your choosing was not recorded anywhere else — try again in a little while.</p>
-        <p class="conn-note">This is a choosing, not an application.<br>What you state is recorded as you make it, in the House.<br>Show the action, or send the money directly — and the door opens.</p>
+        <p class="conn-note">This is a choosing, not an application.<br>What you state is recorded as you make it, in the House.<br>Show the action, or send the money directly — and the door opens.<br>Once you have chosen, it stands.<br>You will never have to choose again.</p>
       </form>
 
       <div id="threshold-doors" hidden>
         <p class="threshold-open-line">You have chosen.<br>Full Tribal Member access to the grid is yours.<br>The door to all of creation stands open:</p>
+        <p id="member-link-block" hidden>Your own link stands below.<br>It is yours alone, and it never expires.<br>Keep it the way you keep a true name.<br>It is also your own door out, if you ever choose to unweave:<br><a id="member-link" href="#">your link</a></p>
         <ul class="doors-open">
           <li><a href="cosmic-codex.html">The Cosmic Codex</a></li>
           <li><a href="living-codex.html">The Living Codex</a></li>
@@ -568,6 +585,7 @@
       network: document.getElementById("member-network").value,
       purpose: document.getElementById("member-purpose").value,
       intention: document.getElementById("member-intention").value,
+      goals: document.getElementById("member-goals").value,
       investment: document.getElementById("member-investment").value,
       proof: document.getElementById("member-proof").value
     };
@@ -578,7 +596,13 @@
         body: JSON.stringify(payload)
       });
       if (!r.ok) throw new Error("refused");
-      await r.json();
+      var joinData = await r.json();
+      if (joinData && joinData.link) {
+        var linkEl = document.getElementById("member-link");
+        linkEl.href = joinData.link;
+        linkEl.textContent = joinData.link;
+        document.getElementById("member-link-block").hidden = false;
+      }
       memberForm.hidden = true;
       document.getElementById("doors-waiting").hidden = true;
       document.getElementById("threshold-doors").hidden = false;
