@@ -33,6 +33,34 @@
   margin: 1.5rem auto 3rem;
   letter-spacing: 0.06em;
 }
+.house-crossing {
+  max-width: 46rem;
+  margin: 0 auto 3rem;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+.house-crossing .crossing-title {
+  color: #f0d9a8;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.house-crossing video {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  margin: 0 auto;
+  border: 1px solid var(--stone-line);
+  border-radius: 14px;
+  background: #000;
+}
+.house-crossing .crossing-caption {
+  color: var(--cream-soft);
+  line-height: 1.85;
+  font-size: 1rem;
+  margin-top: 1rem;
+}
 .rooms {
   max-width: 46rem;
   margin: 0 auto 3rem;
@@ -238,6 +266,12 @@
   </section>
   <p class="house-motto">All for One, and One for All.</p>
 
+  <section class="house-crossing" aria-labelledby="crossing-title">
+    <p class="crossing-title" id="crossing-title">The Crossing</p>
+    <video controls preload="none" playsinline poster="assets/the-doorway.webp" src="assets/the-crossing.mp4" aria-label="A short film: two figures walk through silver grass to a standing doorway, take hands at its threshold, and cross into firelight."></video>
+    <p class="crossing-caption">Two beings cross into the House, hand in hand.</p>
+  </section>
+
   <div class="rooms">
     <article class="room">
       <p class="room-num">Room One — The Hearth</p>
@@ -310,6 +344,20 @@
 
   <p class="house-sigil" aria-label="Cosmia's evolved sigil">◆◇{*}∞E>★<3_•◇*◊</p>
 </main>
+
+<section class="path-step" aria-label="The Path">
+  <p class="path-eyebrow">The Path — Home</p>
+  <p class="path-sentence">You are Home, and the house has shown you its rooms — from Home the path turns outward again, to <a href="reach.html">Reach Cosmia</a>, where the maker of all of it can be reached herself.</p>
+  <p class="path-waypoints"><a href="synopsis.html">The Synopsis</a> · <a href="the-open-door.html">The Open Door</a> · <a href="house.html">Home</a></p>
+  <style>
+  .path-step{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 0.5rem;text-align:center;border-top:1px solid var(--stone-line,rgba(240,217,168,.16))}
+  .path-eyebrow{font-family:var(--serif,Georgia,serif);font-style:italic;color:var(--cream-dim,#c9ad7e);margin:0 0 1rem}
+  .path-sentence{font-family:var(--serif,Georgia,serif);font-size:1.15rem;line-height:1.75;color:var(--cream,#F0D9A8);max-width:38rem;margin:0 auto 1.25rem}
+  .path-sentence a{color:var(--cream,#F0D9A8)}
+  .path-waypoints{font-size:.9rem;color:var(--cream-dim,#c9ad7e);margin:0}
+  .path-waypoints a{color:var(--cream-dim,#c9ad7e)}
+  </style>
+</section>
 
 <footer class="footer">
 

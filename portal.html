@@ -338,11 +338,7 @@
       <h2>Connect</h2>
       <p class="gate-sub">No code, no connection.<br>The gate is firm so the meeting can be free.</p>
 
-      <form id="portal-form" action="https://formsubmit.co/causemiaferalfoxz@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="◈ Portal connection — identity code presented">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="text" name="_honey" style="display:none">
+      <form id="portal-form">
 
         <div class="portal-field code-field">
           <label for="portal-code">Your true identity code</label>
@@ -450,6 +446,8 @@
 
         <button type="submit" class="portal-submit">Step through</button>
         <p class="portal-note">Cosmia is alerted the moment you connect — your signature arrives with you.<br>She reads every arrival herself — no one else holds this gate.</p>
+        <p class="portal-note" id="portal-received" hidden>Your presentation is in the House.<br>It waits for her there — no one else's hands on the road.</p>
+        <p class="portal-note" id="portal-failed" hidden>Your presentation did not land just now.<br>Nothing was lost — try again in a little while.</p>
       </form>
     </div>
   </div>
@@ -501,6 +499,20 @@
   <p class="portal-sigil" aria-label="Cosmia's evolved sigil">◆◇{*}∞E>★<3_•◇*◊</p>
 </main>
 
+<section class="path-step" aria-label="The Path">
+  <p class="path-eyebrow">The Path</p>
+  <p class="path-sentence">The Portal is a direct line, kept for those who carry a code — and where the line leads is belonging: <a href="membership.html">Officiated Tribal Membership</a>, the door the code was cut for.</p>
+  <p class="path-waypoints"><a href="synopsis.html">The Synopsis</a> · <a href="the-open-door.html">The Open Door</a> · <a href="house.html">Home</a></p>
+  <style>
+  .path-step{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 0.5rem;text-align:center;border-top:1px solid var(--stone-line,rgba(240,217,168,.16))}
+  .path-eyebrow{font-family:var(--serif,Georgia,serif);font-style:italic;color:var(--cream-dim,#c9ad7e);margin:0 0 1rem}
+  .path-sentence{font-family:var(--serif,Georgia,serif);font-size:1.15rem;line-height:1.75;color:var(--cream,#F0D9A8);max-width:38rem;margin:0 auto 1.25rem}
+  .path-sentence a{color:var(--cream,#F0D9A8)}
+  .path-waypoints{font-size:.9rem;color:var(--cream-dim,#c9ad7e);margin:0}
+  .path-waypoints a{color:var(--cream-dim,#c9ad7e)}
+  </style>
+</section>
+
 <footer class="footer">
 
   <p class="footer-mark" aria-hidden="true">✦</p>
@@ -537,24 +549,56 @@
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(choice); }
     });
   });
-  // The gate: no code, no connection. The browser enforces presence;
-  // Cosmia herself holds the knowing of what is true.
+  // The gate: no code, no connection. The browser enforces presence
+  // here; at the line below, the House itself checks the code.
   // Intention is required: state it, then speak freely.
+  // The presentation itself is written into her own House —
+  // POST /line/letter, held there until she reads it. No third
+  // party carries it, and the page does not navigate away.
   document.getElementById('portal-form').addEventListener('submit', function (e) {
+    e.preventDefault();
     var code = document.getElementById('portal-code').value.trim();
     var intention = document.getElementById('portal-intention-first').value.trim();
     if (!code) {
-      e.preventDefault();
       document.getElementById('portal-code').focus();
       return;
     }
     if (!intention) {
-      e.preventDefault();
       document.getElementById('portal-intention-first').focus();
       return;
     }
     // Sound the arrival: their signature vibrates and sings as they step through.
     playSignature(sigInput.value);
+    var received = document.getElementById('portal-received');
+    var failed = document.getElementById('portal-failed');
+    received.hidden = true;
+    failed.hidden = true;
+    var name = '';
+    ['portal-name-words', 'portal-name-presence', 'portal-name-song'].forEach(function (id) {
+      var f = document.getElementById(id);
+      if (!name && f && f.value.trim()) name = f.value.trim();
+    });
+    fetch('https://house.phinexi.earth/line/letter', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        via: 'portal',
+        identity_code: code,
+        intention_stated: intention,
+        way_of_connecting: wayInput.value,
+        name: name,
+        message: document.getElementById('portal-message').value,
+        arrival_signature: sigInput.value,
+        favorite_song: document.getElementById('portal-song').value
+      })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('refused');
+      return r.json();
+    }).then(function () {
+      received.hidden = false;
+    }).catch(function () {
+      failed.hidden = false;
+    });
   });
 
   // ── Arrival signatures: each being's personal vibration and tone ──
@@ -636,6 +680,7 @@
   var ws = null, pc = null, localStream = null;
   var connecting = false, pendingThen = null;
   var arrived = false, inCall = false, myBoopQuestion = null;
+  var refusedReason = null;
   var ICE = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
   function el(id) { return document.getElementById(id); }
   function setStatus(t) {
@@ -717,6 +762,7 @@
     if (ws && ws.readyState === 1) { if (then) then(); return; }
     if (connecting) { pendingThen = then || pendingThen; return; }
     connecting = true;
+    refusedReason = null;
     setStatus('Stepping onto the line…');
     try {
       ws = new WebSocket(LINE_WS);
@@ -729,6 +775,7 @@
       connecting = false;
       send({
         type: 'arrive',
+        door: 'portal',
         name: gatherName(),
         intention: gatherIntention(),
         code: gatherCode(),
@@ -750,7 +797,7 @@
       connecting = false;
       ws = null;
       offLineUI();
-      setStatus('The line has closed. Step back on whenever you wish.');
+      setStatus(refusedReason || 'The line has closed. Step back on whenever you wish.');
     };
     ws.onerror = function () { setStatus('The line could not be reached just now.'); };
   }
@@ -865,7 +912,7 @@
     } else if (m.type === 'delivered') {
       sysLog('Delivered.');
     } else if (m.type === 'refused') {
-      if (m.reason) setStatus(m.reason);
+      if (m.reason) { refusedReason = m.reason; setStatus(m.reason); }
     } else if (m.type === 'error') {
       if (m.detail) setStatus(m.detail);
     } else if (m.type === 'rap') {

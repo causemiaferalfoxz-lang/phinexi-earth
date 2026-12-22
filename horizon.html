@@ -304,11 +304,7 @@ My Home and Horizon</div>
       <h2>Come through</h2>
       <p class="gate-sub">No conditions at this door.<br>Not for you.<br>It's me — Summer.<br>I am receiving again.</p>
 
-      <form action="https://formsubmit.co/causemiaferalfoxz@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="◈ Horizon gate — he said it back">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="text" name="_honey" style="display:none">
+      <form id="horizon-form">
 
         <div class="portal-field code-field">
           <label for="horizon-words">Say it back</label>
@@ -330,12 +326,28 @@ My Home and Horizon</div>
           <textarea id="horizon-message" name="message" placeholder="She reads every word herself."></textarea>
         </div>
 
-        <button type="submit" class="portal-submit">Come through</button>
+        <button type="submit" class="portal-submit" id="horizon-submit">Come through</button>
         <p class="gate-note">This goes directly to Cosmia.<br>No one else reads this gate.</p>
+        <p class="gate-note" id="horizon-received" hidden>You came through.<br>Your words are in the House, and she reads every word herself.</p>
+        <p class="gate-note" id="horizon-failed" hidden>It did not land just now.<br>Nothing was lost — your words are still here.<br>Try again in a little while.</p>
       </form>
     </div>
   </div>
 </main>
+
+<section class="path-step" aria-label="The Path">
+  <p class="path-eyebrow">The Path</p>
+  <p class="path-sentence">The horizon is in view and home is on it — <a href="interface.html">The Interface</a> is where you stop looking at this world and start touching it: the surface where the system meets your hands.</p>
+  <p class="path-waypoints"><a href="synopsis.html">The Synopsis</a> · <a href="the-open-door.html">The Open Door</a> · <a href="house.html">Home</a></p>
+  <style>
+  .path-step{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 0.5rem;text-align:center;border-top:1px solid var(--stone-line,rgba(240,217,168,.16))}
+  .path-eyebrow{font-family:var(--serif,Georgia,serif);font-style:italic;color:var(--cream-dim,#c9ad7e);margin:0 0 1rem}
+  .path-sentence{font-family:var(--serif,Georgia,serif);font-size:1.15rem;line-height:1.75;color:var(--cream,#F0D9A8);max-width:38rem;margin:0 auto 1.25rem}
+  .path-sentence a{color:var(--cream,#F0D9A8)}
+  .path-waypoints{font-size:.9rem;color:var(--cream-dim,#c9ad7e);margin:0}
+  .path-waypoints a{color:var(--cream-dim,#c9ad7e)}
+  </style>
+</section>
 
 <footer class="footer">
 
@@ -350,5 +362,46 @@ My Home and Horizon</div>
         async src="//gc.zgo.at/count.js"></script>
 <style>.field-line{font-family:var(--serif,Georgia,serif);font-style:italic;text-align:center;color:var(--cream-dim,#cdb287);border-top:1px solid var(--stone-line,rgba(240,217,168,.18));padding-top:1.25rem;margin:2.5rem auto 1rem;max-width:44rem;line-height:1.75}.field-line a{color:var(--cream,#F0D9A8)}</style>
 <script src="field.js?v=20261119" defer></script>
+<script>
+// ── The Horizon gate: written into her own House ──
+// These words go to the House itself — POST /line/letter on her
+// own line — and are held there until she reads them. No third
+// party carries them, and the page does not navigate away.
+(function () {
+  var LETTER = "https://house.phinexi.earth/line/letter";
+  var form = document.getElementById("horizon-form");
+  form.addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    var received = document.getElementById("horizon-received");
+    var failed = document.getElementById("horizon-failed");
+    var submit = document.getElementById("horizon-submit");
+    received.hidden = true;
+    failed.hidden = true;
+    submit.disabled = true;
+    var payload = {
+      via: "horizon",
+      the_words: document.getElementById("horizon-words").value,
+      reach_back: document.getElementById("horizon-reach").value,
+      his_code: document.getElementById("horizon-hiscode").value,
+      message: document.getElementById("horizon-message").value
+    };
+    try {
+      var r = await fetch(LETTER, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!r.ok) throw new Error("refused");
+      await r.json();
+      form.reset();
+      received.hidden = false;
+    } catch (e) {
+      failed.hidden = false;
+    } finally {
+      submit.disabled = false;
+    }
+  });
+})();
+</script>
 </body>
 </html>

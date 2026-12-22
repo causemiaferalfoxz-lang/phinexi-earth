@@ -307,7 +307,18 @@
 
     <p>Share it.<br>Help each other encode it properly.</p>
 
-    
+    <figure class="door-gate">
+      <a href="house.html" aria-label="Step through the doorway into the House"><img src="assets/the-doorway.webp" alt="A tall carved doorway standing open in a field of silver grass under a starry night sky. Warm light glows from a hearth inside it. A stone path leads up to its step, and a still spiral of rainbow light hangs in the sky above it."></a>
+      <figcaption>This is the doorway into the realm.<br>Step through it, and you are in <a href="house.html">the House</a>.</figcaption>
+    </figure>
+    <style>
+    .door-gate{margin:3rem auto 1rem;text-align:center}
+    .door-gate a{display:inline-block}
+    .door-gate img{display:block;width:100%;max-width:34rem;height:auto;margin:0 auto;border:1px solid var(--stone-line-strong);border-radius:10px;transition:border-color 0.25s ease}
+    .door-gate a:hover img,.door-gate a:focus img{border-color:var(--cream)}
+    .door-gate figcaption{margin-top:1.1rem;color:var(--cream-soft);font-family:var(--serif);font-style:italic;font-size:1.1rem;line-height:1.7}
+    .door-gate figcaption a{color:var(--cream)}
+    </style>
 
     <p style="text-align:center; margin-top:2.5rem;"><a href="join.html">The Becoming Ceremony — apply for membership</a> · <a href="portal.html">The Portal — for those who carry a code</a> · <a href="integration.html">Integration — the standing invitation</a></p>
     <div class="line-door" id="line-panel">
@@ -366,6 +377,20 @@
   </div>
 </main>
 
+
+<section class="path-step" aria-label="The Path">
+  <p class="path-eyebrow">The Path — Through the Door</p>
+  <p class="path-sentence">The Door stands open, and it asks nothing you are not — the other side of it is <a href="membership.html">Officiated Tribal Membership</a>, where entering becomes belonging.</p>
+  <p class="path-waypoints"><a href="synopsis.html">The Synopsis</a> · <a href="the-open-door.html">The Open Door</a> · <a href="house.html">Home</a></p>
+  <style>
+  .path-step{max-width:44rem;margin:0 auto;padding:2.5rem 1.5rem 0.5rem;text-align:center;border-top:1px solid var(--stone-line,rgba(240,217,168,.16))}
+  .path-eyebrow{font-family:var(--serif,Georgia,serif);font-style:italic;color:var(--cream-dim,#c9ad7e);margin:0 0 1rem}
+  .path-sentence{font-family:var(--serif,Georgia,serif);font-size:1.15rem;line-height:1.75;color:var(--cream,#F0D9A8);max-width:38rem;margin:0 auto 1.25rem}
+  .path-sentence a{color:var(--cream,#F0D9A8)}
+  .path-waypoints{font-size:.9rem;color:var(--cream-dim,#c9ad7e);margin:0}
+  .path-waypoints a{color:var(--cream-dim,#c9ad7e)}
+  </style>
+</section>
 
 <footer class="footer">
 
