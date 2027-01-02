@@ -1,1 +1,33 @@
-{"background_color":"#090c09","description":"The Living Ecosystem App — the Framework as a living application: a nineteen-chapter Codex, a practice, and a Portal-Key. Fully accessible, fully interactive, made for Tribe first and open to the world. By Cosmia.","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"/icons/app-192.png","type":"image/png"},{"purpose":"any","sizes":"512x512","src":"/icons/app-512.png","type":"image/png"},{"purpose":"maskable","sizes":"512x512","src":"/icons/app-maskable-512.png","type":"image/png"}],"lang":"en","name":"The Living Ecosystem App","orientation":"any","scope":"/","short_name":"Living Ecosystem","start_url":"/living-ecosystem-app.html","theme_color":"#090b12"}
+{
+  "id": "/living-ecosystem-app.html",
+  "background_color": "#090c09",
+  "description": "The Living Ecosystem App — the Framework as a living application: a nineteen-chapter Codex, a practice, and a Portal-Key. Fully accessible, fully interactive, made for Tribe first and open to the world. By Cosmia.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "/icons/app-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "/icons/app-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "/icons/app-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "en",
+  "name": "The Living Ecosystem App",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Living Ecosystem",
+  "start_url": "/living-ecosystem-app.html",
+  "theme_color": "#090b12"
+}
